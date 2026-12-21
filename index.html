@@ -981,11 +981,11 @@ const arrow='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-w
 /* what's included */
 const inc=[
  ['The 3D environment','Your property, true to life, in the browser. Furnished and styled for your audience, with several design options.','living-scandi.jpg'],
- ['Meet inside','Live meetings on webcam inside the space, and an AI assistant that welcomes every visitor, 24/7.','venue-hall.jpg'],
- ['Images & films','Renders and films in every format, straight from the model with Co. Studio.','studio-after.jpg'],
- ['Landing page & unit selector','','villa-stone.webp','kvarteretlinden.se'],
- ['Leads & your portal','Every interested visitor becomes a traceable lead. Follow it all in your own portal.','kitchen-marble.webp','portal.cosociety.co'],
- ['Aerial view & location','Start from above, with information points on the area, the location and how to get there.','villa-concrete.webp']
+ ['Meet inside','Live meetings on webcam inside the space, and an AI assistant that welcomes every visitor, 24/7.','product-meeting.jpg'],
+ ['Images & films','Renders and films in every format, straight from the model with Co. Studio.','inc-films.jpg'],
+ ['Landing page & unit selector','','ls-linden.jpg','kvarteretlinden.se'],
+ ['Leads & your portal','Every interested visitor becomes a traceable lead. Follow it all in your own portal.','inc-portal.jpg','portal.cosociety.co'],
+ ['Aerial view & location','Start from above, with information points on the area, the location and how to get there.','inc-aerial.jpg']
 ];
 inc[3][1]='A landing page for the project, with a unit selector that shows what is available, reserved and sold.';
 const incGo=['#cases','#meet','#cases','#units-s','#contact','#cases'],incCta=['Step inside','See a meeting','View work','Try the selector','Book a demo','See locations'];$('#incGrid').innerHTML=inc.map(([t,d,img],i)=>`<article class="ig-card rv"><img src="img/${img}" alt=""><h3>${t.replace('&','&amp;')}</h3><p>${d}</p><a class="ig-pill" href="${incGo[i]}">${incCta[i]}</a></article>`).join('');
