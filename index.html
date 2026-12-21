@@ -123,6 +123,23 @@ section{padding:clamp(96px,12vw,190px) 0;position:relative}
 .sheet .btn{margin-top:10px;justify-content:center}
 .sheet.glass{background:linear-gradient(180deg,rgba(40,32,26,.72),rgba(14,11,9,.78))}
 @media(max-width:980px){.nav .links{display:none}.nav .navbar{width:100%;justify-content:space-between}}
+/* ERCO-style bar: full grid width, dark, links left, action right */
+.nav{padding:0 calc(192px + (100% - 504px) / 4)}
+@media(max-width:1439px){.nav{padding:0 calc(168px + (100% - 504px) / 6)}}
+@media(max-width:980px){.nav{padding:0 120px}}
+.nav .cap,.nav.small .cap{width:100%;height:52px}
+.nav .navbar{gap:16px;padding:6px 6px 6px 22px}
+.nav .cap.glass,.nav.on-light .cap.glass{background:rgba(16,13,11,.92);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 12px 32px -14px rgba(0,0,0,.45)}
+.nav .cap.glass::before,.nav .cap.glass::after{display:none}
+.nav .lens{display:none}
+.nav .links{gap:0}
+.nav .links a,.nav.on-light .links a{padding:0 10px;font-size:14px;color:rgba(255,255,255,.6)}
+.nav .links a:hover,.nav .links a.on,.nav.on-light .links a:hover,.nav.on-light .links a.on{color:#fff}
+.nav.on-light .brand img{filter:none}
+.nav.on-light .menu-btn{color:#fff}
+.nav .acts{margin-left:auto}
+.nav .acts .btn{min-height:40px;padding:0 16px;white-space:nowrap;flex:none}
+@media(max-width:767px){.nav{padding:0 20px}.nav .navbar{padding:6px 6px 6px 20px}}
 @media(max-width:620px){.nav .acts .btn{display:none}.nav .menu-btn{display:flex}.nav .navbar{padding:0 0 0 22px}}
 @media(min-width:621px){.sheet{display:none}}
 
