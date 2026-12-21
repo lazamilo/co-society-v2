@@ -207,31 +207,37 @@ section{padding:clamp(96px,12vw,190px) 0;position:relative}
 @media(max-width:520px){.vc dl{grid-template-columns:1fr}.vc dl div+div{padding-left:0;border-left:0;border-top:1px solid #e6e1db;padding-top:14px;margin-top:14px}.vc dl div{padding-top:14px}}
 
 /* included: six photo cards in one viewport, blur fade + glass pill */
-#included{color:#fff;isolation:isolate;height:100svh;min-height:720px;display:flex;flex-direction:column;padding:clamp(96px,11vh,130px) 0 clamp(28px,5vh,56px);background:radial-gradient(55% 60% at 84% 100%,rgba(122,94,70,.55),rgba(70,50,36,.22) 45%,transparent 72%),radial-gradient(45% 50% at 20% 0%,rgba(78,58,40,.35),transparent 70%),linear-gradient(180deg,#110d0a,#140f0b 60%,#17110c)}
+#included{color:#fff;isolation:isolate;height:100svh;min-height:720px;display:flex;flex-direction:column;padding:clamp(128px,15vh,180px) 0;background:radial-gradient(55% 60% at 84% 100%,rgba(122,94,70,.55),rgba(70,50,36,.22) 45%,transparent 72%),radial-gradient(45% 50% at 20% 0%,rgba(78,58,40,.35),transparent 70%),linear-gradient(180deg,#110d0a,#140f0b 60%,#17110c)}
 #included>.wrap{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
-.ig-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42ch);gap:24px clamp(32px,6vw,120px);align-items:end}
-.ig-head h2{font-size:clamp(30px,3.4vw,60px);line-height:1.04}
+#included>.wrap{padding:0 calc(144px + (100% - 504px) / 12)}
+#included{height:auto;min-height:0}
+.ig-head{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:24px;align-items:end}
+.ig-head h2{grid-column:1/8}.ig-head .lead{grid-column:8/11}
+.ig-head h2{line-height:1.04}
 .ig-head h2 span{display:block}
 .ig-head .lead{margin:0;color:rgba(255,255,255,.62)}
-.ig-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.1vw,18px);margin-top:clamp(28px,4vh,56px)}
-.ig-card{position:relative;overflow:hidden;isolation:isolate;border-radius:clamp(24px,2vw,34px);aspect-ratio:9/16;max-height:calc(100svh - 340px);min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:0 clamp(14px,1.2vw,20px) clamp(14px,1.2vw,20px);color:#fff;background:#1c1611;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 30px 60px -36px rgba(0,0,0,.8);transition:transform .5s var(--ease)}
+.ig-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:clamp(44px,5vw,80px)}
+.ig-card{position:relative;overflow:hidden;isolation:isolate;border-radius:clamp(24px,2vw,34px);aspect-ratio:4/5;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:0 clamp(14px,1.2vw,20px) clamp(14px,1.2vw,20px);color:#fff;background:#1c1611;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 30px 60px -36px rgba(0,0,0,.8);transition:transform .5s var(--ease)}
 .ig-card>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.ig-card::before{content:"";position:absolute;inset:0;z-index:-1;-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);-webkit-mask-image:linear-gradient(180deg,transparent 38%,#000 66%);mask-image:linear-gradient(180deg,transparent 38%,#000 66%);background:linear-gradient(180deg,transparent 40%,rgba(22,16,12,.42) 70%,rgba(22,16,12,.6))}
+.ig-card::before{content:"";position:absolute;inset:0;z-index:-1;-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);-webkit-mask-image:linear-gradient(180deg,transparent 62%,#000 82%);mask-image:linear-gradient(180deg,transparent 62%,#000 82%);background:linear-gradient(180deg,transparent 62%,rgba(22,16,12,.4) 82%,rgba(22,16,12,.6))}
 .ig-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
 .ig-card:hover{transform:translateY(-4px)}
 .ig-card:hover>img{transform:scale(1.05)}
 .ig-card .n{font:400 10px/1 var(--sans);letter-spacing:.1em;color:rgba(255,255,255,.6)}
-.ig-card h3{margin-top:8px;font:400 clamp(17px,1.35vw,23px)/1.12 var(--serif);text-wrap:balance;text-shadow:0 1px 12px rgba(0,0,0,.25);letter-spacing:-.02em}
-.ig-card p{margin:8px 0 0;font-size:12px;line-height:1.45;color:rgba(255,255,255,.72);text-wrap:balance;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.ig-pill{position:relative;margin-top:14px;width:100%;height:40px;border-radius:99px;display:grid;place-items:center;font:400 12px/1 var(--sans);letter-spacing:.01em;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25);background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.07));-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.08),0 6px 16px -8px rgba(0,0,0,.45);transition:background .3s,transform .2s}
+.ig-card h3{margin-top:0;font:400 clamp(17px,1.35vw,23px)/1.12 var(--serif);text-wrap:balance;text-shadow:0 1px 12px rgba(0,0,0,.25);letter-spacing:-.02em}
+.ig-card p{margin:8px auto 0;max-width:30em;font-size:12px;line-height:1.45;color:rgba(255,255,255,.72);text-wrap:balance;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ig-pill{position:relative;margin-top:14px;width:auto;padding:0 22px;height:40px;border-radius:99px;display:grid;place-items:center;font:400 12px/1 var(--sans);letter-spacing:.01em;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25);background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.07));-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.08),0 6px 16px -8px rgba(0,0,0,.45);transition:background .3s,transform .2s}
 .ig-pill::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,rgba(255,255,255,.7),rgba(255,255,255,.08) 38%,rgba(255,255,255,.04) 62%,rgba(255,255,255,.45));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
 .ig-pill:hover{background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.12))}
 .ig-pill:active{transform:scale(.97)}
 .ig-pill:focus-visible{outline:2px solid #fff;outline-offset:2px}
-@media(max-width:1180px){#included{height:auto;min-height:0}.ig-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ig-card{aspect-ratio:3/4}}
-@media(max-width:760px){.ig-head{grid-template-columns:1fr}.ig-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:460px){.ig-grid{grid-template-columns:1fr}.ig-card{aspect-ratio:4/5}}
-@media(prefers-reduced-transparency:reduce){.ig-card::before{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(180deg,transparent 40%,rgba(22,16,12,.85) 70%)}}
+@media(max-width:860px){.ig-head h2,.ig-head .lead{grid-column:1/-1}}
+@media(max-width:1560px){.ig-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1120px){.ig-grid{grid-template-columns:1fr}.ig-card{aspect-ratio:16/10}}
+@media(max-width:767px){#included>.wrap{padding:0 20px}.ig-grid{grid-template-columns:1fr;gap:16px}.ig-card{aspect-ratio:3/4}}
+@media(max-width:760px){.ig-head{grid-template-columns:1fr}}
+@media(max-width:460px){.ig-card{aspect-ratio:4/5}}
+@media(prefers-reduced-transparency:reduce){.ig-card::before{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(180deg,transparent 62%,rgba(22,16,12,.85) 82%)}}
 @media(prefers-reduced-motion:reduce){.ig-card,.ig-card>img{transition:none}.ig-card:hover,.ig-card:hover>img{transform:none}}
 .browser{position:absolute;inset:12px 12px 0;border-radius:10px 10px 0 0;overflow:hidden;background:#efece8;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .browser i{display:flex;align-items:center;gap:5px;height:22px;padding:0 9px;font:400 10px/1 var(--sans);font-style:normal;color:#6c645c;background:#e4e0db}
@@ -842,7 +848,7 @@ const inc=[
  ['Aerial view & location','Start from above, with information points on the area, the location and how to get there.','villa-concrete.webp']
 ];
 inc[3][1]='A landing page for the project, with a unit selector that shows what is available, reserved and sold.';
-const incGo=['#cases','#meet','#cases','#units-s','#contact','#cases'],incCta=['Step inside','See a meeting','View work','Try the selector','Book a demo','See locations'];$('#incGrid').innerHTML=inc.map(([t,d,img],i)=>`<article class="ig-card rv"><img src="img/${img}" alt=""><span class="n">0${i+1}</span><h3>${t.replace('&','&amp;')}</h3><p>${d}</p><a class="ig-pill" href="${incGo[i]}">${incCta[i]}</a></article>`).join('');
+const incGo=['#cases','#meet','#cases','#units-s','#contact','#cases'],incCta=['Step inside','See a meeting','View work','Try the selector','Book a demo','See locations'];$('#incGrid').innerHTML=inc.map(([t,d,img],i)=>`<article class="ig-card rv"><img src="img/${img}" alt=""><h3>${t.replace('&','&amp;')}</h3><p>${d}</p><a class="ig-pill" href="${incGo[i]}">${incCta[i]}</a></article>`).join('');
 
 /* audiences */
 const aud=[['Offices','Tenants see their new office before anything is built.','loft-highrise-day.jpg'],['Industrial & logistics','Show the space, the flows and the location without anyone travelling.','atrium-stair.webp'],['Residential','Buyers walk through their new home long before move-in.','living-arches.webp'],['Hotels','Show rooms, lobby and meeting spaces before guests book.','coastal-long-room.webp']];
