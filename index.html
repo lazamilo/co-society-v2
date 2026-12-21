@@ -548,6 +548,20 @@ footer .base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 .q-dots button.on::after{background:#fff}
 .q-dots button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.q-it{transition:opacity .3s;transform:none;filter:none}}
+/* design grid: 12 columns, 120px side padding, 24px gutters, toggled by the Grid button or the G key */
+.dg{position:fixed;inset:0;z-index:9998;pointer-events:none;display:none;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding:0 120px}
+.dg.on{display:grid}
+.dg i{background:rgba(220,60,40,.09);box-shadow:inset 1px 0 rgba(220,60,40,.35),inset -1px 0 rgba(220,60,40,.35)}
+.dg::before,.dg::after{content:"";position:absolute;top:0;bottom:0;width:120px;background:rgba(40,120,220,.05)}
+.dg::before{left:0}.dg::after{right:0}
+@media(max-width:767px){.dg{padding:0 20px;column-gap:12px}.dg::before,.dg::after{width:20px}}
+.dg-btn{position:fixed;right:20px;bottom:20px;z-index:9999;height:40px;padding:0 16px 0 12px;border:0;border-radius:999px;display:flex;align-items:center;gap:8px;font:400 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#14100c;cursor:pointer;
+  background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.32));-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(255,255,255,.5),0 0 0 1px rgba(40,30,20,.1),0 10px 24px -12px rgba(40,30,20,.35);transition:transform .15s var(--ease),background .2s}
+.dg-btn:active{transform:scale(.96)}
+.dg-btn:focus-visible{outline:2px solid #14100c;outline-offset:3px}
+.dg-btn svg{width:16px;height:16px}
+.dg-btn[aria-pressed=true]{background:linear-gradient(180deg,rgba(40,32,26,.85),rgba(20,16,12,.85));color:#f4f1eb;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(0,0,0,.2),0 10px 24px -12px rgba(0,0,0,.45)}
 </style>
 </head>
 <body>
@@ -996,6 +1010,16 @@ if(v&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const go=u=>{v.src=u;v.muted=true;const p=v.play();if(p)p.catch(()=>{})};
   fetch(v.dataset.src).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>go(URL.createObjectURL(b))).catch(()=>go(v.dataset.src));
 }
+}</script>
+<div class="dg" id="dg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<button class="dg-btn" id="dgBtn" type="button" aria-pressed="false" aria-controls="dg" title="Toggle layout grid (G)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2.5 2v12M6 2v12M10 2v12M13.5 2v12"/></svg><span>Grid</span></button>
+<script>{
+const g=document.getElementById('dg'),b=document.getElementById('dgBtn');
+const set=on=>{g.classList.toggle('on',on);b.setAttribute('aria-pressed',on);try{localStorage.setItem('cs-grid',on?'1':'0')}catch(e){}};
+let start=false;try{start=localStorage.getItem('cs-grid')==='1'}catch(e){}
+set(start);
+b.addEventListener('click',()=>set(!g.classList.contains('on')));
+addEventListener('keydown',e=>{if((e.key==='g'||e.key==='G')&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/input|textarea|select/i.test(e.target.tagName))set(!g.classList.contains('on'))});
 }</script>
 </body>
 </html>
