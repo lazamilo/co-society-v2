@@ -132,7 +132,8 @@ section{padding:clamp(96px,12vw,190px) 0;position:relative}
 @keyframes heroDrift{to{transform:scale(1)}}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(17,13,10,.35) 0%,transparent 18%,transparent 70%,rgba(17,13,10,.55) 100%),linear-gradient(90deg,rgba(17,13,10,.42),rgba(17,13,10,.12) 50%,transparent 75%)}
 .hero .stage,.hero .logos{position:relative;z-index:2}
-.hero .stage{flex:1;width:calc(100% - 2*var(--gut));margin:0 auto;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:28px;padding-left:clamp(0px,12vw,240px)}
+.hero .stage{flex:1;width:100%;margin:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:28px;padding:0 120px}
+@media(max-width:767px){.hero .stage{padding:0 20px}}
 .hero h1{font-size:clamp(26px,2.2vw,40px);line-height:1.18;letter-spacing:-.02em;text-align:left;max-width:none;text-shadow:0 1px 18px rgba(0,0,0,.35)}
 .hero h1 span{display:block;color:#fff}
 .hero .side{padding:0}
@@ -152,7 +153,7 @@ section{padding:clamp(96px,12vw,190px) 0;position:relative}
 .logos img:hover{opacity:1}
 @keyframes mq{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.hero>img,.hero>video{animation:none}.logos .track{animation:none;flex-wrap:wrap}.logos .set[aria-hidden]{display:none}}
-@media(max-width:820px){.hero .stage{padding-left:0}.hero h1{font-size:clamp(24px,6.4vw,32px)}.logos{flex-direction:column;align-items:flex-start;padding:22px 0 26px;gap:14px}.logos small{width:auto;padding-left:var(--gut)}.logos .mq{width:100%}}
+@media(max-width:820px){.hero h1{font-size:clamp(24px,6.4vw,32px)}.logos{flex-direction:column;align-items:flex-start;padding:22px 0 26px;gap:14px}.logos small{width:auto;padding-left:var(--gut)}.logos .mq{width:100%}}
 
 /* statement */
 .state{height:80svh;min-height:min-content;display:flex;align-items:center;padding-block:clamp(48px,6vw,96px)}
