@@ -934,7 +934,7 @@ draw();drawTimes();
 const rv=$('#reveal'),veil=$('#veil'),navEl=$('#nav'),T=document.querySelector('.hero>.kh-t'),H=veil.querySelector('.kh-hint'),HC=[...document.querySelectorAll('.hero .stage,.hero .logos')];
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const kh=()=>{const r=rv.getBoundingClientRect(),run=r.height-innerHeight,p=Math.min(1,Math.max(0,-r.top/run));
-  const vw=innerWidth,vh=innerHeight,h0=Math.min(vh*.42,vw*.56),w0=h0*.75,e=ease(Math.min(1,p/.72));
+  const vw=innerWidth,vh=innerHeight,h0=Math.min(vh*.32,vw*.44),w0=h0*.75,e=ease(Math.min(1,p/.72));
   const w=w0+(vw-w0)*e,h=h0+(vh-h0)*e;
   veil.style.setProperty('--kw',w+'px');veil.style.setProperty('--kh',h+'px');
   veil.style.setProperty('--kx',(vw-w)/2+'px');veil.style.setProperty('--ky',(vh-h)/2+'px');
