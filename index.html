@@ -286,7 +286,8 @@ section{padding:clamp(96px,12vw,190px) 0;position:relative}
 .vg-card .im{position:absolute;inset:0;overflow:hidden}
 .vg-card .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vg-card .info{position:relative;isolation:isolate;margin-top:auto;flex:0 0 auto;padding:clamp(18px,1.8vw,26px) clamp(20px,2vw,28px) clamp(20px,2vw,28px);transition:opacity .5s}
-.vg-card .info::before{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;top:-36px;-webkit-backdrop-filter:blur(6px) saturate(120%);backdrop-filter:blur(6px) saturate(120%);background:linear-gradient(180deg,rgba(20,16,12,0),rgba(20,16,12,.28) 36px,rgba(20,16,12,.48));-webkit-mask-image:linear-gradient(180deg,transparent,#000 44px);mask-image:linear-gradient(180deg,transparent,#000 44px);pointer-events:none}
+.vg-card .info::before{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;top:-36px;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);background:linear-gradient(180deg,rgba(12,9,7,0),rgba(12,9,7,.22) 36px,rgba(12,9,7,.5) 70%,rgba(12,9,7,.62));-webkit-mask-image:linear-gradient(180deg,transparent,#000 44px);mask-image:linear-gradient(180deg,transparent,#000 44px);pointer-events:none}
+.vg-card .info{text-shadow:0 1px 10px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.3)}
 .vg-card .info header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .vg-card h3{font:400 clamp(22px,1.9vw,30px)/1.1 var(--serif);letter-spacing:-.02em}
 .vg-card header small{font-size:12px;font-weight:400;color:rgba(255,255,255,.8);white-space:nowrap}
@@ -329,11 +330,15 @@ section{padding:clamp(96px,12vw,190px) 0;position:relative}
 /* meeting */
 /* meet: a video call inside the 3D room, laid out like Google Meet, on liquid glass */
 #meet{padding:0}
-.meet-wrap{height:100svh;min-height:560px;display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(20px,3vh,36px);padding-block:clamp(92px,11vh,124px) clamp(24px,4vh,44px)}
-.meet-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(32px,6vw,120px);align-items:end}
-.meet-head h2{font-size:clamp(32px,3.3vw,56px);line-height:1.02}
-.meet-head .lead{margin:0;justify-self:end;max-width:46ch;font-size:15px}
-.call{position:relative;border-radius:28px;overflow:hidden;min-height:0;background:#0d0a08;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);color:#fff;isolation:isolate}
+.meet-wrap{--mt:calc(clamp(96px,12vw,190px) + clamp(24px,4vh,44px));height:calc(100svh + var(--mt) - clamp(92px,11vh,124px));min-height:560px;display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(44px,5vw,80px);padding:var(--mt) calc(144px + (100% - 504px) / 12) clamp(24px,4vh,44px)}
+.meet-head{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:20px 24px;align-items:end}
+.meet-head h2{grid-column:1/8}.meet-head .lead{grid-column:8/11}
+.meet-head h2{line-height:1.04}
+.meet-head .lead{margin:0;justify-self:start}
+.call>:not(.call-shot){display:none!important}
+.call-shot{display:block;width:100%;height:100%;object-fit:cover}
+#meet .meet-wrap{height:auto;min-height:0}
+.call{aspect-ratio:1156/654;position:relative;border-radius:28px;overflow:hidden;min-height:0;background:#0d0a08;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);color:#fff;isolation:isolate}
 .call>.room{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .call::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.28),transparent 20%,transparent 66%,rgba(0,0,0,.5));pointer-events:none}
 .lg{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04)),rgba(24,18,13,.34);-webkit-backdrop-filter:blur(22px) saturate(180%) brightness(1.05);backdrop-filter:blur(22px) saturate(180%) brightness(1.05);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),inset 0 0 0 .5px rgba(255,255,255,.22),0 12px 32px -12px rgba(0,0,0,.55)}
@@ -377,7 +382,9 @@ section{padding:clamp(96px,12vw,190px) 0;position:relative}
 .call .guide svg{width:14px;height:14px;flex:none}
 .call .guide{white-space:nowrap;position:absolute;left:18px;bottom:88px;display:flex;align-items:center;gap:8px;font-size:12px;padding:8px 14px;border-radius:99px}
 @media(max-width:1100px){.ctl .side,.call .guide{display:none}.ctl{grid-template-columns:auto 1fr}.ctl .mid{justify-self:end}}
-@media(max-width:860px){.meet-head{grid-template-columns:1fr}.meet-head .lead{justify-self:start}.meet-wrap{height:auto;max-height:none;min-height:0;padding-block:110px 64px}.call{aspect-ratio:3/4;max-height:760px}
+@media(max-width:860px){.meet-head{grid-template-columns:1fr}.meet-head .lead{justify-self:start}.meet-wrap{height:auto;max-height:none;min-height:0;padding-block:110px 64px}.call{aspect-ratio:1156/654;max-height:none}
+@media(max-width:860px){.meet-head{grid-template-columns:1fr}.meet-head h2,.meet-head .lead{grid-column:1/-1}}
+@media(max-width:767px){.meet-wrap{padding-inline:20px}}
   .tiles{top:auto;left:14px;right:14px;bottom:84px;width:auto;height:88px;flex-direction:row}.tile{border-radius:14px}.tile img{border-radius:11px}.tile .ic{width:22px;height:22px;right:8px;top:8px}.tile .nm{left:8px;bottom:6px;font-size:11px}
   .self{right:14px;bottom:182px;width:110px}.ctl{left:12px;right:12px;bottom:12px;grid-template-columns:1fr}.ctl .info{display:none}.ctl .mid{justify-self:center;gap:6px;padding:6px}.rb{width:40px;height:40px}.rb svg{width:18px;height:18px}.rb.end{width:54px}.rb.x{display:none}.call .top{left:12px;right:12px;top:12px}.call .top .chip+.chip{display:none}}
 @media(prefers-reduced-motion:reduce){.tile .eq i,.call .chip .rec{animation:none}}
@@ -386,6 +393,13 @@ section{padding:clamp(96px,12vw,190px) 0;position:relative}
 /* units */
 /* units: white section, scene with light liquid-glass controls and a floating glass detail card */
 #units-s .note{color:#9a928a}
+#units-s .units{display:none}
+.units-shot{display:block;width:100%;height:auto;margin-top:clamp(44px,5vw,80px);border-radius:28px}
+#units-s>.wrap{padding:0 calc(144px + (100% - 504px) / 12)}
+#units-s .head{grid-template-columns:repeat(10,minmax(0,1fr));column-gap:24px}
+#units-s .head h2{grid-column:1/8}#units-s .head .lead{grid-column:8/11;justify-self:start}
+@media(max-width:860px){#units-s .head{grid-template-columns:1fr}#units-s .head h2,#units-s .head .lead{grid-column:1/-1}}
+@media(max-width:767px){#units-s>.wrap{padding:0 20px}}
 .units{position:relative;margin-top:clamp(44px,5vw,80px);border-radius:28px;overflow:hidden;height:clamp(560px,46vw,820px);box-shadow:0 50px 100px -50px rgba(40,28,18,.55),0 0 0 1px rgba(0,0,0,.04);isolation:isolate}
 .scene{position:absolute;inset:0}
 .scene>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
@@ -721,7 +735,8 @@ footer .base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <h2 class="rv">Meet your client <span>inside the property.</span></h2>
       <p class="lead rv">With one click, you and your client step into the same environment, together and in real time. You see each other, you walk through it together, and your client sees their own business in place. It looks like reality, because it is built to be. No app. No installation. Decision makers can be anywhere.</p>
     </div>
-    <div class="call rv" aria-label="Example of a live video meeting inside the shared 3D lounge">
+    <div class="call rv" aria-label="The Co. Society product: a live meeting with four participants inside a shared 3D space">
+      <img class="call-shot" src="img/product-meeting.jpg" alt="Co. Society live meeting: a 3D atrium lounge with four participant cameras, view controls and walk mode">
       <img class="room" src="img/lounge-gallery.webp" alt="">
       <div class="top">
         <span class="chip lg"><i class="rec"></i>Live in 3D <small>4 participants</small></span>
@@ -761,6 +776,7 @@ footer .base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <div class="wrap">
     <div class="head"><h2 class="rv">Pick a home or office. <span>Step inside.</span></h2>
     <p class="lead rv">Buyers see the whole development, filter by size, floor and price, and see what is available right away. One click later they are standing inside the right home or office. We run the selector for you, or you run it yourselves.</p></div>
+    <img class="units-shot rv" src="img/product-selector.jpg" width="1161" height="433" alt="Co. Society unit selector: Kvarteret Linden building with available and sold floors highlighted, unit A-301 details, floor plan and photos">
     <div class="units rv">
       <div class="scene">
         <img src="img/villa-exterior.jpg" alt="Exterior of a residential development">
