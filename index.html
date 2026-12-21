@@ -167,7 +167,8 @@ section{padding:clamp(96px,12vw,190px) 0;position:relative}
 /* vacancy cost: inputs left, one big live number right */
 #cost>.wrap{--c2:calc(144px + (100% - 504px) / 12);padding:0 var(--c2)}
 @media(max-width:767px){#cost>.wrap{--c2:20px}}
-.cost-head{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:end}
+.cost-head{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:24px;align-items:end}
+.cost-head h2{grid-column:1/7}.cost-head .lead{grid-column:7/11}
 .cost-head .lead{margin:0;max-width:40ch}
 .vc{margin-top:clamp(44px,5vw,80px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);border:1px solid #ebe7e2;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 40px 80px -48px rgba(60,44,30,.28)}
 .vc .in{padding:clamp(26px,3.6vw,56px);display:flex;flex-direction:column;gap:clamp(30px,3.4vw,48px)}
@@ -202,7 +203,7 @@ section{padding:clamp(96px,12vw,190px) 0;position:relative}
 .vc .foot p{margin:0;font-size:14px;color:var(--ink2);max-width:32ch}
 .vc .foot p b{font-weight:400;color:var(--ink)}
 .chip{align-self:flex-start;font-size:13px;padding:9px 16px;border-radius:99px}
-@media(max-width:860px){.cost-head{grid-template-columns:1fr}.vc{grid-template-columns:1fr}.vc .out{border-left:0;border-top:1px solid #ebe7e2}}
+@media(max-width:860px){.cost-head{grid-template-columns:1fr}.cost-head h2,.cost-head .lead{grid-column:1/-1}.vc{grid-template-columns:1fr}.vc .out{border-left:0;border-top:1px solid #ebe7e2}}
 @media(max-width:520px){.vc dl{grid-template-columns:1fr}.vc dl div+div{padding-left:0;border-left:0;border-top:1px solid #e6e1db;padding-top:14px;margin-top:14px}.vc dl div{padding-top:14px}}
 
 /* included: six photo cards in one viewport, blur fade + glass pill */
