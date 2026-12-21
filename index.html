@@ -253,9 +253,8 @@ section{padding:clamp(96px,12vw,190px) 0;position:relative}
 .aud-row>:first-child{grid-column:1/5}.aud-row>:last-child{grid-column:6/13}
 .aud-row.flip>:first-child{grid-column:1/8}.aud-row.flip>:last-child{grid-column:9/13}
 .aud-it{margin:0;color:inherit;display:block}
-.aud-it .ph{border-radius:var(--r);overflow:hidden;background:#eee9e3}
-.aud-it .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.aud-it:hover .ph img{transform:scale(1.04)}
+.aud-it .ph{position:relative;border-radius:var(--r);overflow:hidden;background:#eee9e3}
+.aud-it .ph img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover;will-change:transform}
 .aud-it.s .ph{aspect-ratio:6/7}
 .aud-it.l .ph{aspect-ratio:5/6}
 .aud-it .rule{display:block;width:80px;height:2px;margin:clamp(24px,3vw,40px) 0 18px;background:linear-gradient(90deg,#d9d3cc,#4b3f33)}
@@ -555,7 +554,7 @@ footer .f-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wra
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}*{transition:none!important}.state .sweep{--p:120%!important}}
 /* intro: cream veil with a portrait window that opens onto the hero as you scroll */
-.reveal{position:relative;height:240svh}
+.reveal{position:relative;height:240svh;background:#fff}
 .reveal>.hero{position:sticky;top:0;height:100svh;min-height:0}
 .veil{position:absolute;inset:0;z-index:20;pointer-events:none}
 .veil .kh-veil{position:absolute;inset:0;background:#f4f1eb;
@@ -992,7 +991,7 @@ draw();drawTimes();
 /* nav: lens follows the section in view, tone follows the band under the nav */
 /* window intro */
 {
-const rv=$('#reveal'),veil=$('#veil'),navEl=$('#nav'),T=document.querySelector('.hero>.kh-t'),H=veil.querySelector('.kh-hint'),HC=[...document.querySelectorAll('.hero .stage,.hero .logos')];
+const hero=$('#top'),rv=$('#reveal'),veil=$('#veil'),navEl=$('#nav'),T=document.querySelector('.hero>.kh-t'),H=veil.querySelector('.kh-hint'),HC=[...document.querySelectorAll('.hero .stage,.hero .logos')];
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const kh=()=>{const r=rv.getBoundingClientRect(),run=r.height-innerHeight,p=Math.min(1,Math.max(0,-r.top/run));
   const vw=innerWidth,vh=innerHeight,h0=Math.min(vh*.32,vw*.44),w0=h0*.75,e=ease(Math.min(1,p/.72));
@@ -1003,8 +1002,17 @@ const kh=()=>{const r=rv.getBoundingClientRect(),run=r.height-innerHeight,p=Math
   H.style.opacity=Math.max(0,1-p*6);
   veil.style.opacity=p>.86?Math.max(0,1-(p-.86)/.14):1;veil.style.visibility=p>=1?'hidden':'visible';T.style.visibility=t>=1?'hidden':'visible';
   const c=Math.min(1,Math.max(0,(p-.5)/.32));HC.forEach(e=>{e.style.opacity=c;e.style.transform=`translateY(${(1-c)*24}px)`});
-  navEl.classList.toggle('pre',p<.9)};
+  navEl.classList.toggle('pre',p<.9);
+  /* hero shrinks into the grid as it scrolls away (Spyker-style) */
+  const hr=hero.getBoundingClientRect(),q=Math.min(1,Math.max(0,-hr.top/(vh*.7))),qe=1-Math.pow(1-q,3),m=(vw<768?20:120)*qe;
+  hero.style.clipPath=q>0?`inset(0 ${m}px 0 ${m}px round ${16*qe}px)`:'none'};
 addEventListener('scroll',kh,{passive:true});addEventListener('resize',kh);kh();
+}
+/* audience photos: gentle parallax */
+{
+const rm=matchMedia('(prefers-reduced-motion: reduce)');let raf=0;
+const px=()=>{raf=0;if(rm.matches)return;const vh=innerHeight;document.querySelectorAll('.aud-it .ph').forEach(ph=>{const r=ph.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const t=((r.top+r.height/2)-vh/2)/(vh/2+r.height/2);ph.firstElementChild.style.transform=`translate3d(0,${(-t*r.height*.1).toFixed(1)}px,0)`})};
+const q=()=>{if(!raf)raf=requestAnimationFrame(px)};addEventListener('scroll',q,{passive:true});addEventListener('resize',q);setTimeout(px,300);
 }
 /* testimonials */
 {
