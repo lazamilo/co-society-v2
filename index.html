@@ -29,7 +29,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.02em
 b,strong,h4,h5,h6,th,dt,button,input,select,textarea{font-weight:400}
 h2{font-size:clamp(32px,4.2vw,72px);line-height:1.04;letter-spacing:-.02em;max-width:none;text-wrap:balance}
 h2 span{display:block}
-h2 span,h1 span{color:var(--mute)}
+h2 span,h1 span{color:inherit}
 p{margin:0}
 .wrap{padding:0 var(--gut)}
 section{padding:clamp(96px,12vw,190px) 0;position:relative}
@@ -45,7 +45,7 @@ section{padding:clamp(96px,12vw,190px) 0;position:relative}
 .light{background:var(--beige);color:var(--ink)}
 .white{background:#fff;color:var(--ink)}
 .light .lead,.white .lead{color:var(--ink2)}
-.light h2 span,.white h2 span{color:#9a928a}
+.light h2 span,.white h2 span{color:inherit}
 
 /* liquid glass: tint + blur + saturate, a specular rim (::before) and a sheen that follows the pointer (::after) */
 :where(.glass,.frost,.btn.smoke,.btn.pale){position:relative}
@@ -623,7 +623,7 @@ footer .base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <section class="white" id="cost">
   <div class="wrap">
     <div class="cost-head">
-      <h2 class="rv">What does a month of vacancy <span>cost you?</span></h2>
+      <h2 class="rv">What does a month of <span>vacancy cost you?</span></h2>
       <p class="lead rv">Every empty month has a price. Move the sliders to your property and see what waiting costs, while the whole marketing package costs a fraction of it.</p>
     </div>
     <div class="vc rv">
