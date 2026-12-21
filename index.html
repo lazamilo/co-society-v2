@@ -902,7 +902,7 @@ const incGo=['#cases','#meet','#cases','#units-s','#contact','#cases'],incCta=['
 const aud=[['Offices','Tenants see their new office before anything is built.','loft-highrise-day.jpg'],['Industrial & logistics','Show the space, the flows and the location without anyone travelling.','atrium-stair.webp'],['Residential','Buyers walk through their new home long before move-in.','living-arches.webp'],['Hotels','Show rooms, lobby and meeting spaces before guests book.','coastal-long-room.webp']];
 const audImg={'Offices':'aud-offices.jpg','Industrial & logistics':'aud-industrial.jpg?v=2','Residential':'villa-concrete.webp','Hotels':'aud-hotels.jpg'};
 const audIt=([t,d],sz)=>`<a class="aud-it ${sz} rv" href="#cases"><div class="ph"><img src="img/${audImg[t]}" alt="${t.replace('&','&amp;')}"></div><span class="rule"></span><h3>${t.replace('&','&amp;')}</h3><p>${d}</p><span class="go">See it in action</span></a>`;
-$('#aud').innerHTML=`<div class="aud-row">${audIt(aud[0],'s')}${audIt(aud[1],'l')}</div><div class="aud-row flip">${audIt(aud[2],'l')}${audIt(aud[3],'s')}</div>`;
+$('#aud').innerHTML=`<div class="aud-row">${audIt(aud[1],'s')}${audIt(aud[0],'l')}</div><div class="aud-row flip">${audIt(aud[2],'l')}${audIt(aud[3],'s')}</div>`;
 
 /* cases */
 const cases=[['Karlatornet','Gothenburg · Penthouse','interior-palm-living.jpg',1],['Södra Porten','Gothenburg · Offices','lounge-oak.webp'],['Krokhöjden','Townhouses','villa-exterior.jpg'],['Jordbro','Stockholm · Industrial','atrium-stair.webp']];
