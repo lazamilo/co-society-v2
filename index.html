@@ -649,6 +649,8 @@ footer .f-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wra
 @keyframes khArrow{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
 .nav{transition:opacity .5s var(--ease),transform .5s var(--ease)}
 .nav.pre{opacity:0;transform:translateY(-12px);pointer-events:none}
+.nav.hide:not(.open){transform:translateY(-110px)}
+.nav.hide:not(.open) .cap{pointer-events:none}
 @media(prefers-reduced-motion:reduce){.veil .kh-hint svg{animation:none}}
 /* testimonials: one centred quote at a time on warm off-white */
 #voices{color:#fff;padding-block:clamp(130px,15vw,220px);isolation:isolate;background:radial-gradient(55% 75% at 84% 104%,rgba(122,94,70,.62),rgba(70,50,36,.25) 45%,transparent 72%),radial-gradient(45% 55% at 38% 112%,rgba(78,50,32,.42),transparent 70%),linear-gradient(180deg,#110d0a,#140f0b 60%,#17110c)}
@@ -1129,6 +1131,13 @@ const cl=(v,a,b)=>Math.min(Math.max(v,a),b);
 const place=f=>{const b=f.getBoundingClientRect(),r=sel.getBoundingClientRect(),cw=card.offsetWidth,ch=card.offsetHeight;if(innerWidth>900){card.style.top=cl(b.top-r.top-ch-14,64,r.height-ch-80)+'px';card.style.left=cl(b.left-r.left+b.width*.52-cw/2,14,r.width-cw-14)+'px'}};
 floors.forEach(f=>f.addEventListener('mouseenter',()=>{floors.forEach(x=>x.classList.toggle('on',x===f));place(f)}));
 const init=()=>{const on=document.querySelector('.ls-floors polygon.on');if(on)place(on)};addEventListener('load',init);addEventListener('resize',init);setTimeout(init,600);
+}
+/* nav: hide while scrolling down, show again on scroll up (ERCO-style) */
+{
+const n=document.getElementById('nav');let last=scrollY,raf=0;
+const tick=()=>{raf=0;const y=scrollY,d=y-last;if(Math.abs(d)<6)return;const rv=document.getElementById('reveal'),heroEnd=rv?rv.offsetTop+rv.offsetHeight-innerHeight:0;n.classList.toggle('hide',d>0&&y>heroEnd+innerHeight*.6);last=y};
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
+n.addEventListener('focusin',()=>n.classList.remove('hide'));
 }
 /* testimonials */
 {
