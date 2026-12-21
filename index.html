@@ -454,7 +454,7 @@ section{padding:clamp(96px,12vw,190px) 0;position:relative}
 .ab-head .lead{max-width:56ch}
 .ab-note{margin:clamp(56px,7vw,110px) 0 0;display:grid;grid-template-columns:minmax(240px,30%) minmax(0,1fr);gap:clamp(36px,7vw,140px);align-items:center}
 .ab-ph{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:#e7e5e2}
-.ab-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% 30%}
+.ab-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 35%}
 .ab-q blockquote{margin:0;font:400 clamp(22px,2.15vw,36px)/1.25 var(--serif);letter-spacing:-.02em;color:var(--ink);text-wrap:pretty;max-width:34ch}
 .ab-q figcaption{margin-top:clamp(28px,3vw,44px);padding-top:20px;border-top:1px solid rgba(0,0,0,.12);max-width:34ch;display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--ink2)}
 .ab-q figcaption b{font-weight:400;font-size:15px;color:var(--ink)}
@@ -464,6 +464,15 @@ section{padding:clamp(96px,12vw,190px) 0;position:relative}
 .ab-stats span{display:block;font-size:14px;line-height:1.5;color:var(--ink2);margin-top:12px;max-width:28ch}
 @media(max-width:900px){.ab-note{grid-template-columns:1fr;gap:32px}.ab-ph{max-width:420px}.ab-stats{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.ab-stats{grid-template-columns:1fr}}
+#about>.wrap{padding:0 calc(144px + (100% - 504px) / 12)}
+#about .ab-head{grid-template-columns:repeat(10,minmax(0,1fr));column-gap:24px}
+#about .ab-head h2{grid-column:1/8}#about .ab-head .lead{grid-column:8/11;justify-self:start;max-width:none}
+#about .ab-note{grid-template-columns:repeat(10,minmax(0,1fr));gap:24px;margin-top:clamp(44px,5vw,80px)}
+#about .ab-ph{grid-column:1/5}#about .ab-q{grid-column:6/11}
+#about .ab-stats{gap:24px}
+@media(max-width:900px){#about .ab-note{grid-template-columns:1fr;gap:32px}#about .ab-ph,#about .ab-q{grid-column:1/-1}}
+@media(max-width:860px){#about .ab-head{grid-template-columns:1fr}#about .ab-head h2,#about .ab-head .lead{grid-column:1/-1}}
+@media(max-width:767px){#about>.wrap{padding:0 20px}}
 
 /* contact */
 /* booking: one scheduler panel, flowing straight into the footer */
@@ -789,16 +798,15 @@ footer .base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       </div>
       <div class="panel ug" id="panel" aria-live="polite"></div>
     </div>
-    <p class="note">Example data and a fictional project.</p>
   </div>
 </section>
 
 <section class="white" id="about">
   <div class="wrap">
     <div class="head ab-head"><h2 class="rv">Built on 18 years in <span>the premium segment.</span></h2>
-    <p class="lead rv">Co. Society was founded in 2021: a Swedish tech company with design and premium at its core. For five years we have worked on one thing, the most innovative and usable platform for selling property, where buyers and sellers finally meet inside a true-to-life version of the space, wherever they are. Behind it is a team of designers, architects, interior designers, filmmakers, 3D artists and developers across Europe.</p></div>
+    <p class="lead rv">Founded in 2021, Co. Society is a Swedish tech company built on design. We make one thing: the platform where buyers and sellers meet inside a true-to-life version of the space.</p></div>
     <figure class="ab-note">
-      <div class="ab-ph rv"><img src="img/cam-marc.jpg" alt="Mattias Trotzig, founder and CEO of Co. Society"></div>
+      <div class="ab-ph rv"><img src="img/mattias.jpg" alt="Mattias Trotzig, founder and CEO of Co. Society"></div>
       <div class="ab-q rv">
         <blockquote>“For 18 years I ran one of the Nordics' leading, award-winning agencies for brand experiences and events. One rule never failed: what people see decides what they feel, and what they pay. Property is still sold with floor plans, still images and, at best, a film. We built Co. Society to change that for good.”</blockquote>
         <figcaption><b>Mattias Trotzig</b><span>Founder &amp; CEO, Co. Society</span></figcaption>
