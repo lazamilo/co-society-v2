@@ -411,6 +411,66 @@ section{padding:clamp(96px,12vw,190px) 0;position:relative}
 #units-s .note{color:#9a928a}
 #units-s .units{display:none}
 .units-shot{display:block;width:100%;height:auto;margin-top:clamp(44px,5vw,80px);border-radius:16px}
+/* live unit selector (from co-society-chi) */
+.ls{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:20px;margin-top:clamp(44px,5vw,80px)}
+.ls-img{position:relative;border-radius:16px;overflow:hidden;min-height:620px;background:#cfc6ba}
+.ls-img>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ls-tl{position:absolute;left:18px;top:18px;right:18px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.ls-g{border-radius:16px;color:#fbf8f3;border:1px solid rgba(255,255,255,.22);background:linear-gradient(110deg,rgba(24,18,13,.5) 0%,rgba(70,54,40,.36) 60%,rgba(120,94,68,.26) 100%);-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15)}
+.ls-title{padding:12px 16px}
+.ls-title div:first-child{font:400 24px/1.1 var(--serif);letter-spacing:-.02em}
+.ls-title div+div{font-size:13px;color:rgba(251,248,243,.7);margin-top:4px}
+.ls-dirs{display:flex;padding:4px;gap:2px;border-radius:999px}
+.ls-dirs button{border:0;background:none;font:400 13.5px/1 var(--sans);padding:8px 15px;border-radius:999px;color:rgba(251,248,243,.78);cursor:pointer;transition:background .3s,color .3s}
+.ls-dirs button.on{background:rgba(255,255,255,.2);color:#fff}
+.ls-floors{position:absolute;inset:0;width:100%;height:100%}
+.ls-floors polygon{fill:rgba(255,255,255,0);stroke:rgba(255,255,255,0);stroke-width:1.5;stroke-linejoin:round;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .35s,stroke .35s}
+.ls-floors polygon:hover{stroke:rgba(255,255,255,.6)}
+.ls-floors polygon.on{fill:rgba(255,255,255,.12);stroke:#fff}
+.ls-card{position:absolute;left:62%;top:20%;width:224px;padding:13px 15px;transition:top .45s ease,left .45s ease;pointer-events:none}
+.ls-id{display:flex;align-items:center;gap:12px}
+.ls-card .ls-id{justify-content:space-between;margin-bottom:10px}
+.ls-card .ls-id span:first-child{font:400 20px/1 var(--serif);letter-spacing:-.02em}
+.ls-stat{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 10px;border-radius:999px;background:#eef3ec;color:#3c5a3c}
+.ls-g .ls-stat{background:rgba(95,154,95,.22);color:#d9f0d9}
+.ls-stat i{width:7px;height:7px;border-radius:50%;background:#5f9a5f}
+.ls-card dl{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin:0}
+.ls-card dt{font-size:11.5px;color:rgba(251,248,243,.62)}
+.ls-card dd{margin:2px 0 0;font-size:14px;color:#fff}
+.ls-bottom{position:absolute;left:18px;right:18px;bottom:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ls-legend{display:flex;align-items:center;gap:16px;padding:9px 15px;font-size:13px}
+.ls-map{display:inline-flex;align-items:center;gap:6px;padding-right:14px;border-right:1px solid rgba(255,255,255,.22)}
+.ls-map svg{width:14px;height:14px}
+.ls-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.ls-filters{display:flex;gap:8px}
+.ls-filters span{padding:9px 15px;font-size:13px}
+.ls-panel{border-radius:16px;background:#f6f5f3;padding:24px;display:flex;flex-direction:column;gap:20px}
+.ls-panel .ls-id span:first-child{font:400 32px/1 var(--serif);letter-spacing:-.02em;color:var(--ink)}
+.ls-panel .ls-id svg{width:16px;height:16px;color:#c9a227}
+.ls-facts div{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid rgba(13,10,8,.1);font-size:14.5px}
+.ls-facts div span:nth-child(2){color:var(--mute)}
+.ls-facts div span:last-child{margin-left:auto;color:var(--ink)}
+.ls-facts svg{width:16px;height:16px;color:#4B3F33}
+.ls-plan-l{font-size:13px;color:var(--mute)}
+.ls-plan{border-radius:16px;background:#fff;padding:14px;display:grid;place-items:center}
+.ls-plan svg{width:100%;max-width:300px;height:auto}
+.ls-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ls-thumbs img{width:100%;aspect-ratio:1.4;object-fit:cover;border-radius:8px}
+.ls-actions{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-top:auto}
+.ls-link{display:inline-block;font:400 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid currentColor;padding-bottom:4px}
+.ls-pill{display:inline-flex;align-items:center;justify-content:space-between;gap:56px;padding:15px 22px 15px 24px;border-radius:999px;font:400 15px/1 var(--sans);color:#f4f1ec;border:1px solid rgba(255,255,255,.2);background:radial-gradient(120% 160% at 12% 100%,rgba(255,255,255,.20),rgba(255,255,255,0) 55%),linear-gradient(90deg,rgba(78,70,61,.92),rgba(38,32,26,.92));transition:border-color .3s}
+.ls-pill:hover{border-color:rgba(255,255,255,.42)}
+.ls-pill svg{width:15px;height:15px;flex:none}
+/* bottom chips + view switch use the site's liquid-glass pill */
+.ls-legend.ls-g,.ls-filters .ls-g,.ls-dirs.ls-g{position:relative;border:0;border-radius:99px;height:40px;display:flex;align-items:center;padding:0 18px;font:400 12px/1 var(--sans);letter-spacing:.01em;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25);background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.07));-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 20px -10px rgba(0,0,0,.4)}
+.ls-legend.ls-g::before,.ls-filters .ls-g::before,.ls-dirs.ls-g::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,rgba(255,255,255,.7),rgba(255,255,255,.08) 38%,rgba(255,255,255,.04) 62%,rgba(255,255,255,.45));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.ls-filters .ls-g{cursor:pointer}.ls-filters .ls-g:hover{background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.12))}
+.ls-dirs.ls-g{padding:0 4px;gap:2px}.ls-dirs button{font-size:12px;padding:0 14px;height:32px;color:rgba(255,255,255,.85)}
+.ls-dirs button.on{background:rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.ls-map{border-right-color:rgba(255,255,255,.3)}
+@media(max-width:1100px){.ls{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.ls-img{min-height:520px}.ls-card{left:auto;right:12px;top:auto!important;bottom:72px;width:210px}}
+@media(max-width:560px){.ls-img{min-height:600px}.ls-tl{flex-direction:column}.ls-legend{gap:10px;font-size:12px;padding:9px 12px;white-space:nowrap}.ls-map{padding-right:10px}.ls-card{bottom:118px;width:200px;padding:12px 14px}.ls-card dd{font-size:13px}}
 #units-s>.wrap{padding:0 calc(144px + (100% - 504px) / 12)}
 #units-s .head{grid-template-columns:repeat(10,minmax(0,1fr));column-gap:24px}
 #units-s .head h2{grid-column:1/8}#units-s .head .lead{grid-column:8/11;justify-self:start}
@@ -798,7 +858,37 @@ footer .f-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wra
   <div class="wrap">
     <div class="head"><h2 class="rv">Pick a home or office. <span>Step inside.</span></h2>
     <p class="lead rv">Buyers see the whole development, filter by size, floor and price, and see what is available right away. One click later they are standing inside the right home or office. We run the selector for you, or you run it yourselves.</p></div>
-    <img class="units-shot rv" src="img/product-selector.jpg" width="1161" height="433" alt="Co. Society unit selector: Kvarteret Linden building with available and sold floors highlighted, unit A-301 details, floor plan and photos">
+    <div class="ls rv">
+      <div class="ls-img">
+        <img src="img/ls-linden.jpg" alt="Kvarteret Linden, an apartment building on a street corner" loading="lazy">
+        <div class="ls-tl">
+          <div class="ls-title ls-g"><div>Kvarteret Linden</div><div>24 homes · 9 available</div></div>
+          <div class="ls-dirs ls-g" role="group" aria-label="View"><button class="on" type="button">West</button><button type="button">South</button><button type="button">East</button></div>
+        </div>
+        <svg class="ls-floors" viewBox="0 0 1700 890" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><polygon points="415,240 650,225 1360,329 1360,268 650,95 415,130"/><polygon class="on" points="415,360 650,360 1360,392 1360,329 650,225 415,240"/><polygon points="415,480 650,490 1360,453 1360,392 650,360 415,360"/><polygon points="415,595 650,610 1360,509 1360,453 650,490 415,480"/></svg>
+        <div class="ls-card ls-g" id="lsCard">
+          <div class="ls-id"><span>A-301</span><span class="ls-stat"><i></i>Available</span></div>
+          <dl><div><dt>Rooms</dt><dd>3 rooms</dd></div><div><dt>Living area</dt><dd>78 m²</dd></div><div><dt>Price</dt><dd>4 950 000 SEK</dd></div><div><dt>Fee</dt><dd>3 890 SEK</dd></div></dl>
+        </div>
+        <div class="ls-bottom">
+          <div class="ls-legend ls-g"><span class="ls-map"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 3.5l4-1.5 5 1.5 4-1.5v10.5l-4 1.5-5-1.5-4 1.5z"/><path d="M5.5 2v10.5M10.5 3.5V14"/></svg>Map</span><span><i style="background:#5f9a5f"></i>Available</span><span><i style="background:#c9a227"></i>Reserved</span><span><i style="background:#b0574a"></i>Sold</span></div>
+          <div class="ls-filters"><span class="ls-g">Rooms ▾</span><span class="ls-g">Floor ▾</span><span class="ls-g">Price ▾</span></div>
+        </div>
+      </div>
+      <div class="ls-panel">
+        <div class="ls-id"><span>A-301</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/></svg><span class="ls-stat"><i></i>Available</span></div>
+        <div class="ls-facts">
+          <div><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 7l6-5 6 5v7H2z"/></svg><span>Type</span><span>Apartment</span></div>
+          <div><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2" y="2" width="12" height="12" rx="1"/><path d="M8 2v7M2 9h12"/></svg><span>Rooms</span><span>3 rooms</span></div>
+          <div><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 14L14 2M2 9v5h5M14 7V2H9"/></svg><span>Living area</span><span>78 m²</span></div>
+          <div><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 14h12M3 14V5h10v9M3 9.5h10"/></svg><span>Floor</span><span>3 of 4</span></div>
+        </div>
+        <div class="ls-plan-l">Floor plan</div>
+        <div class="ls-plan"><svg viewBox="0 0 300 170" fill="none" stroke="#4d3f31" stroke-width="2"><rect x="6" y="6" width="288" height="158" rx="2"/><path d="M120 6v96M120 130v34M6 92h70M98 92h22M200 6v60M200 90v74M200 66h94M120 120h40"/><path d="M76 92a22 22 0 0022 0" stroke-width="1" stroke-dasharray="3 3"/><g stroke-width="1" stroke="#a9a49d"><rect x="24" y="24" width="64" height="40" rx="3"/><rect x="214" y="104" width="56" height="44" rx="3"/><circle cx="160" cy="44" r="14"/><path d="M140 140h44"/></g><g fill="#7b756e" stroke="none" font-family="Google Sans Flex,system-ui,sans-serif" font-size="9" text-anchor="middle"><text x="56" y="80">Bedroom 1</text><text x="56" y="91" fill="#a9a49d">12 m²</text><text x="56" y="132">Bath</text><text x="160" y="92">Kitchen / living</text><text x="160" y="103" fill="#a9a49d">38 m²</text><text x="247" y="40">Hall</text><text x="247" y="82">Bedroom 2</text><text x="247" y="93" fill="#a9a49d">9 m²</text></g></svg></div>
+        <div class="ls-thumbs"><img src="img/ls-unit-a.jpg" alt="" loading="lazy"><img src="img/ls-unit-b.jpg" alt="" loading="lazy"><img src="img/ls-unit-c.jpg" alt="" loading="lazy"></div>
+        <div class="ls-actions"><a class="ls-link" href="#cases">Step inside</a><a class="btn ink" href="#contact">Contact agent</a></div>
+      </div>
+    </div>
     <div class="units rv">
       <div class="scene">
         <img src="img/villa-exterior.jpg" alt="Exterior of a residential development">
@@ -1030,6 +1120,15 @@ addEventListener('scroll',kh,{passive:true});addEventListener('resize',kh);kh();
 const rm=matchMedia('(prefers-reduced-motion: reduce)');let raf=0;
 const px=()=>{raf=0;if(rm.matches)return;const vh=innerHeight;document.querySelectorAll('.aud-it .ph').forEach(ph=>{const r=ph.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const t=((r.top+r.height/2)-vh/2)/(vh/2+r.height/2);ph.firstElementChild.style.transform=`translate3d(0,${(-t*r.height*.1).toFixed(1)}px,0)`})};
 const q=()=>{if(!raf)raf=requestAnimationFrame(px)};addEventListener('scroll',q,{passive:true});addEventListener('resize',q);setTimeout(px,300);
+}
+/* live unit selector: view toggle and floor highlight */
+{
+const dirs=document.querySelectorAll('.ls-dirs button');dirs.forEach(b=>b.addEventListener('click',()=>dirs.forEach(x=>x.classList.toggle('on',x===b))));
+const sel=document.querySelector('.ls-img'),floors=document.querySelectorAll('.ls-floors polygon'),card=document.getElementById('lsCard');
+const cl=(v,a,b)=>Math.min(Math.max(v,a),b);
+const place=f=>{const b=f.getBoundingClientRect(),r=sel.getBoundingClientRect(),cw=card.offsetWidth,ch=card.offsetHeight;if(innerWidth>900){card.style.top=cl(b.top-r.top-ch-14,64,r.height-ch-80)+'px';card.style.left=cl(b.left-r.left+b.width*.52-cw/2,14,r.width-cw-14)+'px'}};
+floors.forEach(f=>f.addEventListener('mouseenter',()=>{floors.forEach(x=>x.classList.toggle('on',x===f));place(f)}));
+const init=()=>{const on=document.querySelector('.ls-floors polygon.on');if(on)place(on)};addEventListener('load',init);addEventListener('resize',init);setTimeout(init,600);
 }
 /* testimonials */
 {
