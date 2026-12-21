@@ -1187,13 +1187,11 @@ if(v&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
 }
 }</script>
 <div class="dg" id="dg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<button class="dg-btn" id="dgBtn" type="button" aria-pressed="false" aria-controls="dg" title="Toggle layout grid (G)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2.5 2v12M6 2v12M10 2v12M13.5 2v12"/></svg><span>Grid</span></button>
 <script>{
-const g=document.getElementById('dg'),b=document.getElementById('dgBtn');
-const set=on=>{g.classList.toggle('on',on);b.setAttribute('aria-pressed',on);try{localStorage.setItem('cs-grid',on?'1':'0')}catch(e){}};
+const g=document.getElementById('dg');
+const set=on=>{g.classList.toggle('on',on);try{localStorage.setItem('cs-grid',on?'1':'0')}catch(e){}};
 let start=false;try{start=localStorage.getItem('cs-grid')==='1'}catch(e){}
 set(start);
-b.addEventListener('click',()=>set(!g.classList.contains('on')));
 addEventListener('keydown',e=>{if((e.key==='g'||e.key==='G')&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/input|textarea|select/i.test(e.target.tagName))set(!g.classList.contains('on'))});
 }</script>
 </body>
